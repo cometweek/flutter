@@ -1,26 +1,20 @@
-import 'package:flutter/material.dart';
+import 'package:flame/game.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 
-void main() {
-  runApp(const HelloWorldApp());
-}
+import 'game/batting_game.dart';
 
-class HelloWorldApp extends StatelessWidget {
-  const HelloWorldApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Hello World',
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(title: const Text('Hello World')),
-        body: const Center(
-          child: Text(
-            'Hello, World!',
-            style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
-          ),
-        ),
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+  runApp(
+    ColoredBox(
+      color: const Color(0xFF2E7D4F),
+      child: Directionality(
+        textDirection: TextDirection.ltr,
+        child: GameWidget(game: BattingGame()),
       ),
-    );
-  }
+    ),
+  );
 }
