@@ -1,12 +1,11 @@
 import 'package:flutter/foundation.dart';
-import '../models/home_model.dart';
-import '../services/home_service.dart';
+import '../model/home_model.dart';
+import '../service/home_service.dart';
 
 class HomeController extends ChangeNotifier {
   final HomeService _service;
 
-  HomeController({HomeService? service})
-      : _service = service ?? HomeService();
+  HomeController({HomeService? service}) : _service = service ?? HomeService();
 
   HomeModel _state = const HomeModel();
   bool _isLoading = false;

@@ -1,4 +1,4 @@
-import '../models/home_model.dart';
+import '../model/home_model.dart';
 
 class HomeService {
   Future<HomeModel> fetchInitialData() async {

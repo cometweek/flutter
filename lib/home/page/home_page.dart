@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import '../controllers/home_controller.dart';
+import '../controller/home_controller.dart';
+import '../../feature/page/feature_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -28,6 +29,15 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Home'),
+        actions: [
+          IconButton(
+            tooltip: '피처 엔지니어링',
+            icon: const Icon(Icons.table_chart_outlined),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const FeaturePage()),
+            ),
+          ),
+        ],
       ),
       body: Center(
         child: ListenableBuilder(
